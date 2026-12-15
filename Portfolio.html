@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyonto Sarkar - Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #2d3748;
+            --accent-color: #48bb78;
+            --bg-color: #f7fafc;
+            --text-color: #2d3748;
+            --muted-color: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Header/Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(247, 250, 252, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), #38a169);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--muted-color);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-color), #38a169);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted-color);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.875rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--muted-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--muted-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: #edf2f7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 180px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted-color);
+            font-style: italic;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--muted-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-tag {
+            background: #ebf8ff;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-method-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .contact-method-details h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-method-details p {
+            color: var(--muted-color);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted-color);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Nav Button (for small screens) */
+        .mobile-nav-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .mobile-nav-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon">JY</div>
+                <span>Joyonto Sarkar</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-nav-btn" aria-label="Open menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Joyonto Sarkar</span></h1>
+            <p>Web developer passionate about building beautiful, accessible experiences. I love turning ideas into code.</p>
+            <a href="https://www.linkedin.com/in/joyontosarkar/" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>I'm a developer who enjoys crafting clean code and thoughtful interfaces. When I'm not building things, you can find me reading, hiking, or experimenting with new technologies.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Background</h3>
+                <p>I've been building things on the web for several years, focusing on front-end development and user experience. I believe great products come from understanding both the technical and human sides of development.</p>
+
+                <div class="about-skills">
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Node.js</span>
+                </div>
+            </div>
+
+          <div class="">
+    <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Crops the square image into a circle inside the border -->
+            <clipPath id="profile-circle">
+                <circle cx="150" cy="150" r="130" />
+            </clipPath>
+        </defs>
+
+        <!-- Background circle -->
+        <circle cx="150" cy="150" r="140" fill="#edf2f7" />
+
+        <!-- Your embedded photo -->
+        <image 
+            href="file:///C:/Users/USER/OneDrive/Pictures/LinkedIn%20Profile%20.png" 
+            x="20" 
+            y="20" 
+            width="260" 
+            height="260" 
+            preserveAspectRatio="xMidYMid slice" 
+            clip-path="url(#profile-circle)" 
+        />
+
+        <!-- Outer border ring drawn on top of the image -->
+        <circle cx="150" cy="150" r="140" fill="none" stroke="#cbd5e0" stroke-width="20" />
+    </svg>
+</div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-header">
+            <h2>Projects</h2>
+            <p>Here are some projects I've worked on.</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-image"><image href="file:///C:/Users/USER/OneDrive/Pictures/LinkedIn%20Profile%20.png"/>
+        </div><div class="project-content">
+                    <h3>Task Tracker</h3>
+                    <p>A full-stack task management application with real-time updates and drag-and-drop functionality.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Node</span>
+                        <span class="project-tag">MongoDB</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-image">Mobile App</div>
+                <div class="project-content">
+                    <h3>Weather Dashboard</h3>
+                    <p>A responsive weather app displaying current conditions and forecasts with a clean, minimal design.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">API</span>
+                        <span class="project-tag">CSS</span>
+                        <span class="project-tag">JSON</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-image">Open Source</div>
+                <div class="project-content">
+                    <h3>Markdown Editor</h3>
+                    <p>An extensible Markdown editor with live preview, syntax highlighting, and plugin support.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">API</span>
+                        <span class="project-tag">LocalStorage</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-header">
+            <h2>Contact</h2>
+            <p>Let's work together or just say hi.</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-method-icon">✉</div>
+                    <div class="contact-method-details">
+                        <h4>Email</h4>
+                        <p>sarkarjoyonto747@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-method-icon">💼</div>
+                    <div class="contact-method-details">
+                        <h4>GitHub</h4>
+                        <p><a href="https://github.com/joyonto112">github.com/joyonto112</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+  <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="#0A66C2">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+  </svg>
+</a>
+                    <div class="contact-method-details">
+                        <h4>LinkedIn</h4>
+                        <p><a href="www.linkedin.com/in/joyontosarkar">@joyontosarkar</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <form action="#" method="POST" style="margin-top: 2rem; max-width: 400px;">
+                <div style="display: grid; gap: 1rem;">
+                    <input type="text" placeholder="Your name" required style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 1rem;">
+                    <input type="email" placeholder="Your email" required style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 1rem;">
+                    <textarea rows="4" placeholder="Your message" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 1rem; resize: vertical;"></textarea>
+                    <button type="submit" style="width: 100%; padding: 0.875rem; background: var(--accent-color); color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 0.5rem;">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>2026 Your Name. All rights reserved.</p>
+    </footer>
+
+    <!-- Mobile Nav Script -->
+    <script>
+        const mobileNavBtn = document.querySelector('.mobile-nav-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (mobileNavBtn && navLinks) {
+            mobileNavBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
