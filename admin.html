@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio editor · Joyonto Sarkar</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/editor.js" defer></script>
+</head><body class="admin">
+<header><a href="/" target="_blank" rel="noopener">View portfolio ↗</a>
+<button id="logout" hidden>Sign out</button></header>
+<main><h2>Portfolio editor</h2>
+<form id="login" hidden>
+<label>Admin email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+<button>Sign in</button>
+</form>
+<form id="editor" hidden>
+<label>About me<textarea name="bio" rows="5" required maxlength="1200"></textarea></label>
+<label>Skills<input name="skills" required maxlength="250"></label>
+<h3>Projects</h3><div id="projects"></div>
+<button type="button" class="secondary" id="add">Add project</button>
+<button>Save and publish</button>
+</form>
+<p id="status" role="status"></p></main>
+<template id="card"><fieldset>
+<label>Project title<input name="title" required maxlength="80"></label>
+<label>Description<textarea name="description" rows="3" required maxlength="500"></textarea></label>
+<label>Technologies<input name="tags" required maxlength="150"></label>
+<button type="button" class="secondary">Remove project</button>
+</fieldset></template>
+</body></html>
