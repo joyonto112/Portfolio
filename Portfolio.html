@@ -1,56 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Joyonto Sarkar · Developer portfolio</title>
-<link rel="stylesheet" href="assets/site.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyonto Sarkar - Portfolio</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><b>JS</b> Joyonto Sarkar</a>
-<nav><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<main id="main">
-<section class="hero">
-<div><small>Computer science student · Bangladesh</small>
-<h1>Hi, I’m<br>Joyonto<span>.</span></h1>
-<p>I build web apps and explore algorithms, from sorting data in C++ to designing interfaces for everyday tasks.</p>
-<a class="button" href="#work">Explore projects ↓</a></div>
-<svg viewBox="0 0 430 390" aria-hidden="true">
-<defs>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#a1bab1"/></pattern>
-</defs>
-<rect width="430" height="390" fill="url(#dots)"/>
-<circle cx="217" cy="195" r="166" fill="#b4efd6"/>
-<g stroke="#102e33" stroke-width="4" stroke-linejoin="round">
-<path fill="#367568" d="M66 210l150-75 150 75v30l-150 75-150-75Z"/>
-<path fill="#ffb27d" d="M66 210l150-75 150 75-150 75Z"/>
-<path fill="#102e33" d="M66 145l150-75 150 75v30l-150 75-150-75Z"/>
-<path fill="#fffdf6" d="M66 145l150-75 150 75-150 75Z"/>
-<path d="M216 220v30m0 35v30M370 57v36m-18-18h36M70 282v26m-13-13h26"/>
-<path fill="none" stroke-width="9" d="M200 119l-48 6 12 24m100-10 12 24-48 6m-50 10 74-70"/>
-</g></svg>
-</section>
-<section id="work"><small>01 / Portfolio</small><h2>Selected projects</h2>
-<div class="grid">
-<!-- projects -->
-<article><h3>Task Tracker</h3><p>Organize tasks with drag-and-drop controls and real-time updates.</p><strong>React · Node.js · MongoDB</strong></article>
-<article><h3>Weather Dashboard</h3><p>Check current conditions and upcoming forecasts in a responsive dashboard.</p><strong>API · CSS · JSON</strong></article>
-<article><h3>Markdown Editor</h3><p>Write Markdown and preview the formatted result as you type.</p><strong>JavaScript · API · LocalStorage</strong></article>
-<!-- /projects -->
-</div></section>
-<section id="about"><small>02 / About</small><h2>Behind the code</h2>
-<!-- bio -->
-<p>I’m Joyonto Sarkar, a computer science student interested in full-stack development and problem solving. Away from the keyboard, I enjoy reading and hiking.</p>
-<strong>C/C++ · Java · Python · Node.js</strong>
-<!-- /bio -->
-</section>
-<section id="contact"><small>03 / Contact</small><h2>Get in touch</h2>
-<nav><a class="button" href="mailto:sarkarjoyonto747@gmail.com">Email me ↗</a>
-<a href="https://github.com/joyonto112">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/joyontosarkar/">LinkedIn ↗</a></nav>
-<p class="note">Browse without signing in. This page uses no analytics or tracking cookies. Email opens your own mail app.</p></section>
-</main>
-<footer>© Joyonto Sarkar <a href="#top">Back to top ↑</a></footer>
-</body></html>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <a class="logo" href="#top">
+                <div class="logo-icon">JY</div>
+                <span>Joyonto Sarkar</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Joyonto Sarkar</span></h1>
+            <p>Web developer passionate about building beautiful, accessible experiences. I love turning ideas into code.</p>
+            <a href="#about" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>I enjoy crafting clean code and thoughtful interfaces.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Background</h3>
+
+                <!-- bio -->
+                <p>I’m Joyonto Sarkar, a computer science student interested in full-stack development and problem solving. Away from the keyboard, I enjoy reading and hiking.</p>
+                <div class="about-skills"><span>C/C++</span><span>Java</span><span>Python</span><span>Node.js</span></div>
+                <!-- /bio -->
+            </div>
+            <div class="portrait" aria-hidden="true">JY</div>
+        </div>
+    </section>
+    <section class="section" id="projects">
+        <div class="section-header" id="work">
+            <h2>Projects</h2>
+            <p>Here are some projects I've worked on.</p>
+        </div>
+        <div class="projects-grid">
+            <!-- projects -->
+            <article class="project-card">
+                <div class="project-image" aria-hidden="true"></div>
+                <div class="project-content">
+                    <h3>Task Tracker</h3>
+                    <p>Organize tasks with drag-and-drop controls and real-time updates.</p>
+                    <div class="project-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image" aria-hidden="true"></div>
+                <div class="project-content">
+                    <h3>Weather Dashboard</h3>
+                    <p>Check current conditions and upcoming forecasts in a responsive dashboard.</p>
+                    <div class="project-tags"><span>API</span><span>CSS</span><span>JSON</span></div>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image" aria-hidden="true"></div>
+                <div class="project-content">
+                    <h3>Markdown Editor</h3>
+                    <p>Write Markdown and preview the formatted result as you type.</p>
+                    <div class="project-tags"><span>JavaScript</span><span>API</span><span>LocalStorage</span></div>
+                </div>
+            </article>
+            <!-- /projects -->
+        </div>
+    </section>
+    <section class="section" id="contact">
+        <div class="section-header">
+            <h2>Contact</h2>
+            <p>Let's work together or just say hi.</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-methods">
+                <a class="contact-method" href="mailto:sarkarjoyonto747@gmail.com">
+                    <span class="contact-method-icon" aria-hidden="true">✉</span>
+                    <div class="contact-method-details"><h3>Email</h3><p>sarkarjoyonto747@gmail.com</p></div>
+                </a>
+                <a class="contact-method" href="https://github.com/joyonto112">
+                    <span class="contact-method-icon" aria-hidden="true">GH</span>
+                    <div class="contact-method-details"><h3>GitHub</h3><p>github.com/joyonto112</p></div>
+                </a>
+                <a class="contact-method" href="https://www.linkedin.com/in/joyontosarkar/">
+                    <span class="contact-method-icon" aria-hidden="true">in</span>
+                    <div class="contact-method-details"><h3>LinkedIn</h3><p>linkedin.com/in/joyontosarkar</p></div>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer>© Joyonto Sarkar · <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

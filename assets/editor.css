@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{background:#f8f9f3;color:#102e33;font:17px/1.55 system-ui,sans-serif;margin:auto;width:min(1100px,90%)}
+header,footer,nav,.brand,.hero{display:flex;align-items:center;gap:clamp(14px,3vw,36px);flex-wrap:wrap}
+header,footer,.hero{justify-content:space-between}
+header,footer{padding:24px 0}
+.brand{gap:10px;font-size:19px}
+b{background:#b4efd6;padding:6px 10px;border-radius:10px}
+a{color:inherit;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ac4510;outline-offset:4px}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white}
+section,footer{border-top:1px solid #cad6d0}
+section{padding:clamp(42px,6vw,78px) 0}
+.hero div{flex:1}.hero svg{width:41%}
+h1,h2,h3{letter-spacing:-.05em;line-height:1.06;margin:16px 0}
+h1{font-size:clamp(58px,8vw,104px)}
+h2{font-size:clamp(34px,5vw,54px);margin-bottom:32px}
+h3{font-size:25px}
+span,small,strong{color:#116550}
+small,strong{font:bold 14px/1.5 monospace}
+small{letter-spacing:.08em;text-transform:uppercase}
+p{color:#41595b;max-width:62ch;line-height:1.7}
+.hero p{font-size:20px;max-width:46ch;margin-bottom:30px}
+.button,button{display:inline-block;background:#103d37;color:white;padding:13px 21px;border-radius:10px;font:600 16px system-ui;cursor:pointer;border:0}
+.button:hover,button:hover{background:#12654e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:20px;counter-reset:project}
+article,fieldset{border:1px solid #cad6d0;background:white;border-radius:18px;padding:24px;overflow-wrap:anywhere}
+article:before{counter-increment:project;content:counter(project,decimal-leading-zero);display:inline-block;padding:7px 12px;background:#b4efd6;border-radius:9px;font:bold 16px monospace}
+article:nth-child(3n+2):before{background:#ffcca8}
+article:nth-child(3n):before{background:#dcd7ff}
+.note{font-size:14px;margin-top:26px}
+#about{overflow-wrap:anywhere}
+.admin{max-width:700px;padding-bottom:50px}
+input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #78908c;border-radius:6px;margin:5px 0 18px}
+fieldset{min-width:0;margin:20px 0}
+button{margin:4px}
+.secondary{background:#e1ebe6;color:#103d37}
+@media(max-width:710px){.hero svg{width:65%;margin:auto}.hero{flex-direction:column;align-items:start}header{justify-content:center}nav{font-size:15px}.hero p{font-size:18px}}

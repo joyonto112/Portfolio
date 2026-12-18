@@ -1,8 +1,12 @@
 const {readFileSync} = require('node:fs')
 const page = readFileSync(__dirname + '/Portfolio.html', 'utf8')
-const [, bio, skills] = page.match(/<!-- bio -->\s*<p>(.*?)<\/p>\s*<strong>(.*?)<\/strong>/s)
-const projects = Array.from(page.matchAll(/<article><h3>(.*?)<\/h3><p>(.*?)<\/p><strong>(.*?)<\/strong><\/article>/g),
-  ([, title, description, tags]) => ({title, description, tags}))
+function readTags(html) {
+  return Array.from(html.matchAll(/<span>(.*?)<\/span>/g), match => match[1]).join(' · ')
+}
+const [, bio, skillMarkup] = page.match(/<!-- bio -->\s*<p>(.*?)<\/p>\s*<div class="about-skills">(.*?)<\/div>/s)
+const skills = readTags(skillMarkup)
+const projects = Array.from(page.matchAll(/<div class="project-content">\s*<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>\s*<div class="project-tags">(.*?)<\/div>/gs),
+  ([, title, description, tags]) => ({title, description, tags: readTags(tags)}))
 const initial = {bio, skills, projects}
 
 function clean(data) {
@@ -19,13 +23,23 @@ function clean(data) {
 function escapeHTML(s) {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
+function renderTags(text) {
+  return text.split(/[·,]/).map(tag => tag.trim()).filter(Boolean)
+    .map(tag => '<span>' + escapeHTML(tag) + '</span>').join('')
+}
 function render(data) {
-  const cards = data.projects.map(p =>
-    '<article><h3>' + escapeHTML(p.title) + '</h3><p>' + escapeHTML(p.description) +
-    '</p><strong>' + escapeHTML(p.tags) + '</strong></article>').join('\n')
+  const cards = data.projects.map(p => `
+    <article class="project-card">
+      <div class="project-image" aria-hidden="true"></div>
+      <div class="project-content">
+        <h3>${escapeHTML(p.title)}</h3>
+        <p>${escapeHTML(p.description)}</p>
+        <div class="project-tags">${renderTags(p.tags)}</div>
+      </div>
+    </article>`).join('\n')
   return page.replace(/<!-- projects -->.*?<!-- \/projects -->/s, () => cards || '<p>New projects coming soon.</p>')
     .replace(/<!-- bio -->.*?<!-- \/bio -->/s, () =>
-      '<p>' + escapeHTML(data.bio) + '</p><strong>' + escapeHTML(data.skills) + '</strong>')
+      '<p>' + escapeHTML(data.bio) + '</p><div class="about-skills">' + renderTags(data.skills) + '</div>')
 }
 async function openStore(url, file = 'portfolio.sqlite') {
   const schema = 'CREATE TABLE IF NOT EXISTS portfolio (id INTEGER PRIMARY KEY, content MEDIUMTEXT NOT NULL)'
