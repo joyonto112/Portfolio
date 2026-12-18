@@ -326,11 +326,7 @@ html { scroll-padding-top: 92px; }
     border-radius: 50%;
     border: 10px solid #cbd5e0;
     background: linear-gradient(145deg, #edf2f7, #d2f4df);
-    color: #237149;
-    display: grid;
-    place-items: center;
-    font-size: 5rem;
-    font-weight: 700;
+    overflow: hidden;
 }
 .about-text, .project-content, .contact-method-details { min-width: 0; overflow-wrap: anywhere; }
 .contact-method-icon { flex-shrink: 0; background: #21824e; font-weight: bold; }
@@ -363,8 +359,15 @@ html { scroll-padding-top: 92px; }
     .hero { padding-inline: 1rem; min-height: 100svh; }
     .section { padding: 0 1rem; }
     .about-content, .projects-grid { grid-template-columns: minmax(0, 1fr); }
-    .portrait { width: 180px; font-size: 3rem; }
+    .portrait { width: 180px; }
 }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+}
+.portrait img {
+    display: block;
+    /* Center the face in the circular frame without modifying the source. */
+    max-width: none;
+    width: 128%;
+    height: auto;
 }

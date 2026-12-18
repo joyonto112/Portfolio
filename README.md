@@ -20,7 +20,7 @@ Choose your own admin email and a unique password of 15–256 characters at the 
 
 ## Hosting
 
-For a static site, upload only `index.html`, `Portfolio.html` and `assets/site.css` with their paths intact. Opening Portfolio.html directly works too. Static hosting shows the original HTML. Dashboard edits require a running Node server and do not change the GitHub files.
+For a static site, upload only `index.html`, `Portfolio.html`, `assets/site.css` and `assets/profile.webp` with their paths intact. Opening Portfolio.html directly works too. Static hosting shows the original HTML. Dashboard edits require a running Node server and do not change the GitHub files.
 
 For a live editor, run one Node process behind an HTTPS reverse proxy on the same host. Set ORIGIN to the exact external HTTPS origin without a trailing slash and PORT to the local port (default 3000). Forward requests to 127.0.0.1 on that port. Preserve Origin and Cookie headers. Never serve the repository root as a file directory. Use persistent storage for .admin.json and the database.
 
